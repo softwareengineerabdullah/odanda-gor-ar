@@ -1,0 +1,23 @@
+name: ARMobilya
+options:
+  bundleIdPrefix: com.abdullahtolak
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: 8HU65S4CXN
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ARMobilya:
+    type: application
+    platform: iOS
+    sources: [ARMobilya]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.abdullahtolak.armobilya
+        INFOPLIST_FILE: ARMobilya/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
