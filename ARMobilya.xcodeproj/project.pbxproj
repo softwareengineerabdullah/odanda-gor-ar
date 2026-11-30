@@ -7,19 +7,43 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01B0D4AF8615279D501620F9 /* sofa_03.usdz in Resources */ = {isa = PBXBuildFile; fileRef = AC5B058855697E03695B59F9 /* sofa_03.usdz */; };
+		09192F34BAAC52FE9ED76948 /* Ottoman_01.usdz in Resources */ = {isa = PBXBuildFile; fileRef = BAADB8CA87D6954D0422B803 /* Ottoman_01.usdz */; };
 		0DAEC15D3031112EA6B01146 /* ARController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B521040EF6160789DE423AD2 /* ARController.swift */; };
+		26A79CFC150EEC51B7C7E8B5 /* ArmChair_01_thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = 68BEFA74AC21979CBC04F6F0 /* ArmChair_01_thumb.png */; };
 		2EDCF294D8F9282A2E6462F2 /* Sofa.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304502D0DFBDA01CB070B80C /* Sofa.swift */; };
+		2EF6D80A9CB3600FAA181760 /* Sofa_01_thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = 9BBFC9A87692E3B6E711F171 /* Sofa_01_thumb.png */; };
+		2F931E291B16FE413192E792 /* sofa_02_thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = ECC20B23221A2264E91C5164 /* sofa_02_thumb.png */; };
 		5890999BA929CDB9E8E00F45 /* SofaBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F98E2528BA819D6B1EA03E /* SofaBuilder.swift */; };
+		744468CB8DC5741F77D13BB3 /* sofa_03_thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = E3C16D1A80CCDE477F8F23B3 /* sofa_03_thumb.png */; };
+		80A82CE786231F236EA27077 /* Sofa_01.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 7353A9DEFA5BFF8EB229BD39 /* Sofa_01.usdz */; };
+		912546451E6DB8AF3511F5E5 /* Ottoman_01_thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = 34EBE2E2D0D2CA1047C2863E /* Ottoman_01_thumb.png */; };
 		9B3C7C43AA39AAB9C6451070 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72E87F9562D109DEE4BA624D /* Views.swift */; };
+		9B6A50C42C458A0F8F4045C9 /* sofa_02.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 5726BF8A4003C9645D8AE6CF /* sofa_02.usdz */; };
+		A71C00A58B017818B3506503 /* ArmChair_01.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 3612DD1AAC1B2E7812E672B5 /* ArmChair_01.usdz */; };
+		BF07838F955D915F32B4D785 /* mid_century_lounge_chair.usdz in Resources */ = {isa = PBXBuildFile; fileRef = 81F56726A92454384AE4C39F /* mid_century_lounge_chair.usdz */; };
+		C418D19E1279C0C5512B8B34 /* mid_century_lounge_chair_thumb.png in Resources */ = {isa = PBXBuildFile; fileRef = 7CDBF0AED0A3BE18A19F59EA /* mid_century_lounge_chair_thumb.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		304502D0DFBDA01CB070B80C /* Sofa.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sofa.swift; sourceTree = "<group>"; };
+		34EBE2E2D0D2CA1047C2863E /* Ottoman_01_thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Ottoman_01_thumb.png; sourceTree = "<group>"; };
+		3612DD1AAC1B2E7812E672B5 /* ArmChair_01.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = ArmChair_01.usdz; sourceTree = "<group>"; };
 		48DB82F6B690F53F378D4DEB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		50CC9EAD57BD88EBAF04C474 /* ARMobilya.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ARMobilya.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5726BF8A4003C9645D8AE6CF /* sofa_02.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = sofa_02.usdz; sourceTree = "<group>"; };
+		68BEFA74AC21979CBC04F6F0 /* ArmChair_01_thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ArmChair_01_thumb.png; sourceTree = "<group>"; };
 		72E87F9562D109DEE4BA624D /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		7353A9DEFA5BFF8EB229BD39 /* Sofa_01.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = Sofa_01.usdz; sourceTree = "<group>"; };
+		7CDBF0AED0A3BE18A19F59EA /* mid_century_lounge_chair_thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = mid_century_lounge_chair_thumb.png; sourceTree = "<group>"; };
+		81F56726A92454384AE4C39F /* mid_century_lounge_chair.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = mid_century_lounge_chair.usdz; sourceTree = "<group>"; };
+		9BBFC9A87692E3B6E711F171 /* Sofa_01_thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Sofa_01_thumb.png; sourceTree = "<group>"; };
 		A0F98E2528BA819D6B1EA03E /* SofaBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SofaBuilder.swift; sourceTree = "<group>"; };
+		AC5B058855697E03695B59F9 /* sofa_03.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = sofa_03.usdz; sourceTree = "<group>"; };
 		B521040EF6160789DE423AD2 /* ARController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARController.swift; sourceTree = "<group>"; };
+		BAADB8CA87D6954D0422B803 /* Ottoman_01.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = Ottoman_01.usdz; sourceTree = "<group>"; };
+		E3C16D1A80CCDE477F8F23B3 /* sofa_03_thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sofa_03_thumb.png; sourceTree = "<group>"; };
+		ECC20B23221A2264E91C5164 /* sofa_02_thumb.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = sofa_02_thumb.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -31,6 +55,7 @@
 				304502D0DFBDA01CB070B80C /* Sofa.swift */,
 				A0F98E2528BA819D6B1EA03E /* SofaBuilder.swift */,
 				72E87F9562D109DEE4BA624D /* Views.swift */,
+				F63983620E7C54F3E7F8FBCB /* Models */,
 			);
 			path = ARMobilya;
 			sourceTree = "<group>";
@@ -51,6 +76,25 @@
 			);
 			sourceTree = "<group>";
 		};
+		F63983620E7C54F3E7F8FBCB /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				68BEFA74AC21979CBC04F6F0 /* ArmChair_01_thumb.png */,
+				3612DD1AAC1B2E7812E672B5 /* ArmChair_01.usdz */,
+				7CDBF0AED0A3BE18A19F59EA /* mid_century_lounge_chair_thumb.png */,
+				81F56726A92454384AE4C39F /* mid_century_lounge_chair.usdz */,
+				34EBE2E2D0D2CA1047C2863E /* Ottoman_01_thumb.png */,
+				BAADB8CA87D6954D0422B803 /* Ottoman_01.usdz */,
+				9BBFC9A87692E3B6E711F171 /* Sofa_01_thumb.png */,
+				7353A9DEFA5BFF8EB229BD39 /* Sofa_01.usdz */,
+				ECC20B23221A2264E91C5164 /* sofa_02_thumb.png */,
+				5726BF8A4003C9645D8AE6CF /* sofa_02.usdz */,
+				E3C16D1A80CCDE477F8F23B3 /* sofa_03_thumb.png */,
+				AC5B058855697E03695B59F9 /* sofa_03.usdz */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -59,6 +103,7 @@
 			buildConfigurationList = B5C704ADA8FC07304779F6BA /* Build configuration list for PBXNativeTarget "ARMobilya" */;
 			buildPhases = (
 				546AAEE7E607FE76C9D16E3F /* Sources */,
+				D816D2843B7AE6505402D2CF /* Resources */,
 			);
 			buildRules = (
 			);
@@ -104,6 +149,28 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D816D2843B7AE6505402D2CF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A71C00A58B017818B3506503 /* ArmChair_01.usdz in Resources */,
+				26A79CFC150EEC51B7C7E8B5 /* ArmChair_01_thumb.png in Resources */,
+				09192F34BAAC52FE9ED76948 /* Ottoman_01.usdz in Resources */,
+				912546451E6DB8AF3511F5E5 /* Ottoman_01_thumb.png in Resources */,
+				80A82CE786231F236EA27077 /* Sofa_01.usdz in Resources */,
+				2EF6D80A9CB3600FAA181760 /* Sofa_01_thumb.png in Resources */,
+				BF07838F955D915F32B4D785 /* mid_century_lounge_chair.usdz in Resources */,
+				C418D19E1279C0C5512B8B34 /* mid_century_lounge_chair_thumb.png in Resources */,
+				9B6A50C42C458A0F8F4045C9 /* sofa_02.usdz in Resources */,
+				2F931E291B16FE413192E792 /* sofa_02_thumb.png in Resources */,
+				01B0D4AF8615279D501620F9 /* sofa_03.usdz in Resources */,
+				744468CB8DC5741F77D13BB3 /* sofa_03_thumb.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		546AAEE7E607FE76C9D16E3F /* Sources */ = {

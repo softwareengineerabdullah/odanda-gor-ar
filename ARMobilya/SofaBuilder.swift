@@ -9,7 +9,11 @@ enum SofaBuilder {
         let root = ModelEntity()
         root.name = s.id
 
-        if let name = s.usdzName, let model = try? ModelEntity.loadModel(named: name) {
+        if let name = s.usdzName,
+           let url = Bundle.main.url(forResource: name, withExtension: "usdz"),
+           let model = try? ModelEntity.loadModel(contentsOf: url) {
+            // Dosyalar Blender'dan ön yüz -z'ye bakacak şekilde çıkıyor; bizim kuralımız +z.
+            model.orientation = simd_quatf(angle: .pi, axis: [0, 1, 0])
             model.components.set(GroundingShadowComponent(castsShadow: true))
             root.addChild(model)
         } else {

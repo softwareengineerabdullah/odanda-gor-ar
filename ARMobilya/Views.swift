@@ -77,6 +77,14 @@ struct SofaThumbnail: View {
     let color: Color
 
     var body: some View {
+        if let name = sofa.thumbnail, let img = UIImage(named: name) {
+            Image(uiImage: img).resizable().scaledToFit()
+        } else {
+            drawing
+        }
+    }
+
+    private var drawing: some View {
         Canvas { ctx, size in
             // Tüm kartlarda aynı ölçek: 2.8 m genişlik kutuya sığar, böylece boyut farkı görünür.
             let scale = min(size.width / 2.8, size.height / 1.0)
@@ -195,7 +203,7 @@ struct ARScreen: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(p.sofa.name).font(.headline)
-                        Text("\(p.sofa.sizeText) · \(p.color.name)").font(.caption).foregroundStyle(.secondary)
+                        Text(p.sofa.isRealModel ? p.sofa.sizeText : "\(p.sofa.sizeText) · \(p.color.name)").font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
                     Text(ar.scalePercent == 100 ? "Gerçek ölçü" : "%\(ar.scalePercent)")
@@ -205,7 +213,9 @@ struct ARScreen: View {
                 }
                 HStack(spacing: 0) {
                     tool("rotate.right", "Döndür") { ar.rotateSelected() }
-                    tool("paintpalette", "Renk") { ar.cycleColor() }
+                    if !p.sofa.isRealModel {
+                        tool("paintpalette", "Renk") { ar.cycleColor() }
+                    }
                     tool("arrow.triangle.2.circlepath", "Değiştir") { picker = .replace }
                     tool("ruler", "%100") { ar.resetScale() }
                     tool("trash", "Sil", role: .destructive) { ar.deleteSelected() }

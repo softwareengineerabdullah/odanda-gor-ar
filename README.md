@@ -21,3 +21,6 @@ SwiftUI + RealityKit + ARKit. Kamera görüntüsü olduğu gibi kalır. Üstüne
 - `GroundingShadowComponent`: zemine temas gölgesi.
 - LiDAR varsa `sceneReconstruction = .mesh` ve occlusion açılır: önündeki gerçek eşyalar koltuğu kapatır.
 - Yüzey görselleri ve seçim vurgusu yalnızca yerleştirme ve düzenleme sırasında görünür. Ekran görüntüsünden önce gizlenir.
+
+## Gerçek modeller
+`ARMobilya/Models/`: Poly Haven CC0 modelleri (sofa_02, sofa_03, Sofa_01, ArmChair_01, mid_century_lounge_chair, Ottoman_01). glTF → USDZ dönüşümü Blender 5.1 ile yapıldı; taban merkezi orijinde, ölçü metre. Telefona yüklemek için: `./yukle.sh`
