@@ -1,0 +1,179 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Odanda Gör – SRS</title>
+<style>
+body{font-family:"Calibri","Helvetica",sans-serif;font-size:11pt;line-height:1.45;color:#111;max-width:800px;margin:auto}
+h1{font-size:20pt;text-align:center;margin-bottom:4px}
+h2{font-size:14pt;border-bottom:1px solid #999;padding-bottom:2px;margin-top:22px}
+h3{font-size:12pt;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px}
+td,th{border:1px solid #888;padding:4px 6px;vertical-align:top;font-size:10pt}
+th{background:#e8e8e8;text-align:left}
+td:first-child{white-space:nowrap}
+.kapak{text-align:center;margin:30px 0 30px}
+.kapak p{margin:3px}
+</style></head><body>
+
+<div class="kapak">
+<h1>Yazılım Gereksinimleri Belirtimi (SRS)</h1>
+<p style="font-size:14pt"><b>Odanda Gör – Artırılmış Gerçeklik ile Koltuk Yerleştirme Uygulaması</b></p>
+<p>Mobil Uygulama Geliştirme Dersi · Final Projesi · 1. Rapor</p>
+<p>Ders Sorumlusu: Dr. Öğr. Üyesi Uraz YAVANOĞLU</p>
+<p>Hazırlayan: Abdullah TOLAK · 242010080050</p>
+<p>Tarih: 7 Aralık 2026 · Sürüm 1.0</p>
+</div>
+
+<h2>1. Giriş</h2>
+<h3>1.1 Amaç</h3>
+<p>Bu belge, “Odanda Gör” adlı iOS mobil uygulamasının gereksinimlerini tanımlar. Uygulama, kullanıcının telefon kamerasıyla odasına bakıp mobilya kataloğundaki bir koltuğu <b>gerçek boyutuyla</b> zemine yerleştirmesini sağlar. Böylece kullanıcı koltuğun odaya sığıp sığmadığını ve odayla uyumunu satın almadan önce görür.</p>
+
+<h3>1.2 Kapsam</h3>
+<p>Uygulama şunları yapar: koltuk kataloğunu gösterir, kamerada yatay zemini algılar, seçilen koltuğu dokunulan noktaya yerleştirir, koltuğun taşınmasına, döndürülmesine, boyutlandırılmasına, renginin değiştirilmesine ve silinmesine izin verir, sahnenin fotoğrafını Fotoğraflar uygulamasına kaydeder. Satın alma, ödeme ve kullanıcı hesabı bu projenin kapsamında değildir.</p>
+
+<h3>1.3 Tanımlar ve Kısaltmalar</h3>
+<table>
+<tr><th>Terim</th><th>Açıklama</th></tr>
+<tr><td>AR</td><td>Artırılmış Gerçeklik. Kamera görüntüsünün üstüne sanal 3D nesne çizilmesi.</td></tr>
+<tr><td>ARKit</td><td>Apple’ın konum takibi ve yüzey algılama çerçevesi.</td></tr>
+<tr><td>RealityKit</td><td>Apple’ın 3D çizim ve fizik çerçevesi.</td></tr>
+<tr><td>USDZ</td><td>Apple’ın 3D model dosya biçimi.</td></tr>
+<tr><td>LiDAR</td><td>Bazı iPhone Pro modellerindeki derinlik sensörü.</td></tr>
+<tr><td>Occlusion (örtme)</td><td>Gerçek bir eşyanın sanal koltuğun önüne geçince onu kapatması.</td></tr>
+<tr><td>Raycast</td><td>Ekrandaki bir noktadan gerçek dünyadaki yüzeye ışın gönderip kesişim noktasını bulma.</td></tr>
+</table>
+
+<h3>1.4 Belgenin Düzeni</h3>
+<p>Bölüm 2 ürünü genel olarak anlatır. Bölüm 3 işlevsel ve işlevsel olmayan gereksinimleri listeler. Bölüm 4 kullanım senaryolarını, Bölüm 5 mimariyi, Bölüm 6 iş planını verir.</p>
+
+<h2>2. Genel Tanım</h2>
+<h3>2.1 Ürün Bakış Açısı</h3>
+<p>Uygulama bağımsız, sunucusuz bir iOS uygulamasıdır. Katalog ve 3D modeller uygulamanın içinde gelir, internet bağlantısı gerekmez. Çalışmak için cihazın kamerasını ve hareket sensörlerini kullanır.</p>
+
+<h3>2.2 Ürün İşlevleri (Özet)</h3>
+<ul>
+<li>Koltuk kataloğu: ad, ölçü (cm), fiyat ve küçük görsel.</li>
+<li>Zemin algılama ve yerleştirme noktası göstergesi.</li>
+<li>Gerçek ölçekte koltuk yerleştirme.</li>
+<li>Taşıma, döndürme, boyutlandırma, renk değiştirme, model değiştirme, silme.</li>
+<li>Birden fazla koltuğu aynı sahneye koyma.</li>
+<li>Sahnenin fotoğrafını kaydetme.</li>
+</ul>
+
+<h3>2.3 Kullanıcı Sınıfları</h3>
+<table>
+<tr><th>Kullanıcı</th><th>Özellik</th></tr>
+<tr><td>Mobilya alıcısı</td><td>Teknik bilgi gerektirmez. Koltuğun odaya sığıp sığmadığını görmek ister.</td></tr>
+<tr><td>Mağaza satış danışmanı</td><td>Müşteriye ürünü evinde göstermek için kullanır.</td></tr>
+</table>
+
+<h3>2.4 Çalışma Ortamı</h3>
+<ul>
+<li>iPhone XS veya daha yeni (A12 işlemci ve üstü), iOS 18.0 ve üzeri.</li>
+<li>LiDAR’lı modellerde (iPhone 12 Pro ve sonrası Pro modeller) örtme özelliği ek olarak açılır.</li>
+<li>Geliştirme: macOS, Xcode, Swift 5, SwiftUI, xcodegen.</li>
+</ul>
+
+<h3>2.5 Kısıtlar</h3>
+<ul>
+<li>AR yalnızca gerçek cihazda çalışır. Simülatörde kamera yoktur.</li>
+<li>Yalnızca iOS hedeflenir. Android sürümü kapsam dışıdır.</li>
+<li>3D modeller telifsiz (CC0, Poly Haven) kaynaklardan alınır.</li>
+</ul>
+
+<h3>2.6 Varsayımlar ve Bağımlılıklar</h3>
+<ul>
+<li>Kullanıcı kamera iznini verir.</li>
+<li>Ortam yeterince aydınlıktır ve zemin tamamen düz, desensiz bir yüzey değildir.</li>
+</ul>
+
+<h2>3. Gereksinimler</h2>
+<h3>3.1 İşlevsel Gereksinimler</h3>
+<table>
+<tr><th>Kod</th><th>Gereksinim</th><th>Öncelik</th></tr>
+<tr><td>FR-01</td><td>Uygulama açılışta koltuk kataloğunu ad, ölçü (en × derinlik × yükseklik, cm), fiyat ve görselle listelemelidir.</td><td>Yüksek</td></tr>
+<tr><td>FR-02</td><td>Kullanıcı katalogdan bir koltuk seçince AR ekranı açılmalıdır.</td><td>Yüksek</td></tr>
+<tr><td>FR-03</td><td>Uygulama yatay zemini algılamalı, algılayana kadar kullanıcıyı yönlendiren bir rehber göstermelidir.</td><td>Yüksek</td></tr>
+<tr><td>FR-04</td><td>Zemin bulununca ekranın ortasında yerleştirme göstergesi çıkmalıdır.</td><td>Yüksek</td></tr>
+<tr><td>FR-05</td><td>Kullanıcı ekrana dokununca koltuk o noktaya, gerçek ölçüsüyle ve kameraya dönük yerleştirilmelidir.</td><td>Yüksek</td></tr>
+<tr><td>FR-06</td><td>Kullanıcı koltuğu tek parmakla sürükleyerek taşıyabilmelidir.</td><td>Yüksek</td></tr>
+<tr><td>FR-07</td><td>Kullanıcı koltuğu iki parmakla çevirerek ya da “Döndür” düğmesiyle 90° döndürebilmelidir.</td><td>Yüksek</td></tr>
+<tr><td>FR-08</td><td>Kullanıcı koltuğu kıstırma hareketiyle büyütüp küçültebilmeli, “Gerçek boyut” ile asıl ölçüye dönebilmelidir.</td><td>Orta</td></tr>
+<tr><td>FR-09</td><td>Seçili koltuğun kumaş rengi 5 renk arasında değiştirilebilmelidir.</td><td>Orta</td></tr>
+<tr><td>FR-10</td><td>Seçili koltuk, yerini koruyarak başka bir modelle değiştirilebilmelidir.</td><td>Orta</td></tr>
+<tr><td>FR-11</td><td>Seçili koltuk silinebilmelidir.</td><td>Yüksek</td></tr>
+<tr><td>FR-12</td><td>Aynı sahneye birden fazla koltuk eklenebilmelidir.</td><td>Orta</td></tr>
+<tr><td>FR-13</td><td>Kullanıcı sahnenin fotoğrafını çekebilmeli. Fotoğrafta yardımcı çizgiler ve seçim vurgusu görünmemeli. Fotoğraf Fotoğraflar uygulamasına kaydedilmelidir.</td><td>Orta</td></tr>
+<tr><td>FR-14</td><td>Kamera takibi zayıflarsa uygulama nedenini Türkçe yazmalıdır (ör. “Telefonu daha yavaş hareket ettir”).</td><td>Orta</td></tr>
+<tr><td>FR-15</td><td>LiDAR’lı cihazda gerçek eşyalar koltuğun önüne geçince koltuğu örtmelidir.</td><td>Düşük</td></tr>
+<tr><td>FR-16</td><td>Kullanıcı AR içinde iki nokta arasındaki mesafeyi ölçebilmelidir (oda / duvar arası ölçüsü).</td><td>Orta</td></tr>
+<tr><td>FR-17</td><td>Kullanıcı beğendiği koltukları favorilere ekleyebilmeli; favoriler uygulama kapanınca kaybolmamalıdır.</td><td>Düşük</td></tr>
+</table>
+
+<h3>3.2 İşlevsel Olmayan Gereksinimler</h3>
+<table>
+<tr><th>Kod</th><th>Tür</th><th>Gereksinim</th></tr>
+<tr><td>NFR-01</td><td>Doğruluk</td><td>Yerleştirilen koltuğun ölçüsü gerçek ölçüden en fazla ±%3 sapmalıdır.</td></tr>
+<tr><td>NFR-02</td><td>Performans</td><td>AR görüntüsü desteklenen cihazlarda en az 30 kare/sn akmalıdır.</td></tr>
+<tr><td>NFR-03</td><td>Performans</td><td>Bir koltuk modeli dokunmadan sonra en geç 1 sn içinde görünmelidir.</td></tr>
+<tr><td>NFR-04</td><td>Gerçekçilik</td><td>Koltuk odanın ışığını ve yansımasını almalı, zemine gölge düşürmelidir.</td></tr>
+<tr><td>NFR-05</td><td>Kullanılabilirlik</td><td>İlk kez kullanan biri yardım almadan 1 dakika içinde bir koltuk yerleştirebilmelidir.</td></tr>
+<tr><td>NFR-06</td><td>Gizlilik</td><td>Kamera görüntüsü hiçbir sunucuya gönderilmez. Fotoğraf yalnızca kullanıcının izniyle kaydedilir.</td></tr>
+<tr><td>NFR-07</td><td>Çevrimdışı</td><td>Uygulama internet olmadan tam çalışmalıdır.</td></tr>
+<tr><td>NFR-08</td><td>Dil</td><td>Arayüz tamamen Türkçedir.</td></tr>
+<tr><td>NFR-09</td><td>Bakım</td><td>Yeni koltuk, yalnızca katalog listesine bir satır ve bir .usdz dosyası eklenerek eklenebilmelidir.</td></tr>
+</table>
+
+<h3>3.3 Dış Arayüz Gereksinimleri</h3>
+<ul>
+<li><b>Kullanıcı arayüzü:</b> Katalog ekranı, AR ekranı (üstte kapat ve fotoğraf düğmeleri, altta araç çubuğu: Döndür, Renk, Değiştir, Gerçek boyut, Sil), model seçici sayfası.</li>
+<li><b>Donanım:</b> Arka kamera, jiroskop/ivmeölçer, varsa LiDAR.</li>
+<li><b>Yazılım:</b> ARKit, RealityKit, SwiftUI, Fotoğraflar kütüphanesi.</li>
+<li><b>İzinler:</b> Kamera (NSCameraUsageDescription), Fotoğraflar’a ekleme (NSPhotoLibraryAddUsageDescription).</li>
+</ul>
+
+<h2>4. Kullanım Senaryoları</h2>
+<table>
+<tr><th>UC-01</th><th>Koltuğu odaya yerleştirme</th></tr>
+<tr><td>Aktör</td><td>Mobilya alıcısı</td></tr>
+<tr><td>Ön koşul</td><td>Kamera izni verilmiş.</td></tr>
+<tr><td>Ana akış</td><td>1. Kullanıcı katalogdan koltuk seçer. 2. AR ekranı açılır, rehber zemini taramasını ister. 3. Zemin bulunur, gösterge çıkar. 4. Kullanıcı yere dokunur. 5. Koltuk gerçek boyutta yerleşir.</td></tr>
+<tr><td>Alternatif</td><td>3a. Ortam karanlıksa uygulama “Daha aydınlık ya da desenli bir zemine bak” uyarısı verir.</td></tr>
+<tr><td>Son koşul</td><td>Koltuk sahnede, seçili durumdadır.</td></tr>
+</table>
+<table>
+<tr><th>UC-02</th><th>Koltuğu düzenleme</th></tr>
+<tr><td>Ana akış</td><td>1. Kullanıcı koltuğa dokunarak seçer. 2. Sürükler, çevirir veya kıstırır. 3. Araç çubuğundan renk ya da model değiştirir. 4. İsterse siler.</td></tr>
+</table>
+<table>
+<tr><th>UC-03</th><th>Sahnenin fotoğrafını kaydetme</th></tr>
+<tr><td>Ana akış</td><td>1. Kullanıcı kamera düğmesine basar. 2. Yardımcı görseller gizlenir. 3. Görüntü Fotoğraflar’a kaydedilir. 4. “Fotoğraflar’a kaydedildi” bildirimi çıkar.</td></tr>
+<tr><td>Alternatif</td><td>3a. Görüntü alınamazsa “Ekran görüntüsü alınamadı” yazılır.</td></tr>
+</table>
+
+<h2>5. Sistem Mimarisi</h2>
+<table>
+<tr><th>Bileşen</th><th>Görev</th></tr>
+<tr><td>Sofa.swift (Model)</td><td>Katalog verisi: ürün adı, türü, ölçüleri (metre), fiyatı, renkleri, model dosyası.</td></tr>
+<tr><td>SofaBuilder.swift</td><td>Koltuğun 3D modelini oluşturur. Bundle’da .usdz varsa onu yükler, yoksa kol, sırt, minder ve ayaklardan prosedürel model kurar.</td></tr>
+<tr><td>ARController.swift</td><td>ARKit oturumu, zemin algılama, raycast ile yerleştirme, jestler, seçim, renk/model değiştirme, fotoğraf.</td></tr>
+<tr><td>Views.swift (SwiftUI)</td><td>Katalog, AR ekranı ve model seçici arayüzü.</td></tr>
+</table>
+<p>Desen: SwiftUI görünümleri <code>ObservableObject</code> olan ARController’ı izler (MVVM’e yakın yapı). Veri akışı: Katalog → seçim → ARController.beginPlacing → dokunma → raycast → SofaBuilder → sahneye ekleme.</p>
+<p>3D modeller: Poly Haven’dan 6 adet CC0 model (glTF), Blender ile USDZ’ye dönüştürüldü, taban merkezi orijine alındı, ölçü metreye ayarlandı. Ayrıca renk değiştirilebilen 2 prosedürel model vardır.</p>
+
+<h2>6. İş Planı ve Mevcut Durum</h2>
+<table>
+<tr><th>Hafta</th><th>İş</th><th>Durum</th></tr>
+<tr><td>1</td><td>Proje kurulumu, ARKit oturumu, zemin algılama, yerleştirme (FR-01…FR-05)</td><td>Tamamlandı (prototip)</td></tr>
+<tr><td>1</td><td>Gerçek 3D modeller, düzenleme araçları, fotoğraf (FR-06…FR-15)</td><td>Tamamlandı, cihazda test sürüyor</td></tr>
+<tr><td>2</td><td>Gerçek iPhone’da test, ölçü doğruluğu ölçümü (NFR-01)</td><td>Planlandı</td></tr>
+<tr><td>3</td><td>Mesafe ölçme aracı (FR-16), favoriler (FR-17)</td><td>Planlandı</td></tr>
+<tr><td>4</td><td>Hata düzeltme, arayüz cilası, final raporu ve sunum videosu</td><td>Planlandı</td></tr>
+</table>
+
+<h2>7. Test ve Kabul Ölçütleri</h2>
+<ul>
+<li>1 m’lik metre ile ölçülen bir zemine 2,10 m’lik koltuk yerleştirilir, AR ölçüsü ile karşılaştırılır (NFR-01).</li>
+<li>Her işlevsel gereksinim gerçek iPhone’da elle denenir, sonuç tabloya işlenir.</li>
+<li>Karanlık oda, düz beyaz zemin ve hızlı hareket durumlarında uyarı mesajları kontrol edilir.</li>
+</ul>
+
+</body></html>
